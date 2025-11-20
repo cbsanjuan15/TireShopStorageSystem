@@ -1,0 +1,901 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f1f1;
+}
+
+.page {
+  padding: 16px 20px 32px;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+h1 {
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.coord-note {
+  font-size: 0.75rem;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.edit-layout-toggle {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #999;
+  cursor: pointer;
+  background: #ffffff;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+.edit-layout-toggle.active {
+  background: #ffe9b8;
+  border-color: #e0a800;
+}
+
+.header-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.edit-mode-toggle {
+  padding: 6px 10px;
+  border-radius: 16px;
+  border: 1px solid #999;
+  cursor: pointer;
+  background: #ffffff;
+  font-size: 0.8rem;
+}
+
+.edit-mode-toggle.edit-mode-on {
+  background: #e0f0ff;
+  border-color: #0b65c2;
+  color: #0b65c2;
+}
+
+.connex-control {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+}
+
+.connex-control button {
+  padding: 2px 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.search-bar {
+  padding: 8px;
+  width: 320px;
+}
+
+.btn {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+/* Layout of map vs panel */
+.map-and-panel {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+
+  overflow-x: auto;        /* <-- ADD THIS */
+  padding-bottom: 20px;    /* so the scrollbar doesn’t sit on top of boxes */
+}
+.field-warning {
+  font-size: 0.75rem;
+  color: #d32f2f;
+  margin-top: 2px;
+}
+
+.input-warning {
+  border-color: #d32f2f;
+  background: #fff5f5;
+}
+.box-occupancy {
+  font-size: 0.7rem;
+  margin-top: 2px;
+  color: #333;
+}
+.search-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: 12px;
+  font-size: 0.75rem;
+  align-items: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend-box {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  border: 1px solid #333;
+}
+
+.legend-selected {
+  background: #e3f0ff; /* matches selected stack look */
+}
+
+.legend-search {
+  border-color: #e53935;
+}
+
+.legend-live {
+  background: #e0ffe5;
+  border-color: #2e7d32;
+}
+.legend-member {
+  background: #ffc8c8;   /* same pink as member stacks */
+  border-color: #b71c1c; /* darker red outline */
+}
+
+.search-message {
+  margin: 4px 0 8px 0;
+  font-size: 0.8rem;
+  color: #555;
+}
+
+.search-message-error {
+  color: #d32f2f;
+}
+.header-row {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #f1f1f1;
+  padding-top: 8px;
+}
+
+
+/* Wrap map + connexes vertically */
+.map-with-connex {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Overall map area */
+.map-wrapper {
+  border: 1px solid #999;
+  border-radius: 10px;
+  padding: 12px;
+  background: #2c2c2c;
+  display: inline-block;
+
+  /* NEW: allow the floor plan itself to scroll left/right */
+  max-width: 900px;      /* you can tweak this up/down */
+  overflow-x: auto;
+}
+
+
+.map {
+  display: grid;
+  grid-template-columns: 1.2fr 2.5fr 2.3fr;
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    "left-wall back-rack right-upper"
+    "left-wall islands-back right-upper"
+    "left-wall islands-front right-lower";
+  gap: 8px;
+
+  /* NEW: make the whole floor plan wider so the R2 column has room */
+  width: 1100px;       /* adjust if you want more/less */
+  min-width: 130px;
+ 
+  /* NEW: extra scroll space on the right */
+  padding-right: 80px;   /* try 80–120px and adjust to taste */
+}
+
+
+.left-wall {
+  grid-area: left-wall;
+}
+.back-rack {
+  grid-area: back-rack;
+}
+.right-upper {
+  grid-area: right-upper;
+}
+.right-lower {
+  grid-area: right-lower;
+}
+.islands-back {
+  grid-area: islands-back;
+}
+.islands-front {
+  grid-area: islands-front;
+}
+
+/* Group containers (walls/racks/islands) */
+.group {
+  border-radius: 4px;
+  padding: 14px 4px 4px;
+  background: #1c1c1c;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.group-label {
+  position: absolute;
+  top: 2px;
+  left: 8px;
+  font-size: 0.75rem;
+  background: #000000;
+  color: #ffffff;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid #555;
+  z-index: 2;
+}
+
+/* Section boxes (R1, S1L, C1, etc.) */
+.box {
+  padding: 6px 8px;
+  border: 2px solid #222;
+  border-radius: 4px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.85rem;
+  min-width: px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* Make sections more “vertical” visually */
+.left-wall .box,
+.islands-back .box,
+.islands-front .box,
+.right-upper .box,
+.right-lower .box,
+.back-rack .box {
+  min-width: 70px;
+  min-height: 110px;
+  /* Left wall stacks (S3) – make Inner and Outer the same size */
+.left-wall .box {
+  flex: 0 0 auto;          /* don't stretch to fill the whole column */
+}
+
+#S3-Inner,
+#S3-Outer {
+  width: 160px;            /* tweak 150–180px until it looks right */
+  max-width: 160px;
+  min-width: 160px;
+  /* optional, if still fighting with flex: */
+  flex: 0 0 160px;
+}
+
+}
+
+/* Right racks slightly taller so all mini boxes fit */
+.right-upper .box,
+.right-lower .box {
+  min-height: 260px;
+}
+/* Make R2 sections (right upper rack) wide enough for 4 columns of slots */
+/* Only widen R2-Mid and R2-Top, not R2-Low */
+#R2-Mid,
+#R2-Top {
+  min-width: 140px;  /* adjust if needed */
+}
+
+
+.box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+
+.box-id {
+  font-weight: bold;
+  display: inline-block;
+  font-size: 0.82rem;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.box-cap {
+  font-size: 0.75rem;
+}
+
+/* Stronger highlight when selected */
+.highlight {
+  border-color: #e0a800;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.9);
+  background-color: #fff8c6 !important;
+  transform: scale(1.02);
+}
+
+/* Connex row (outside) */
+.connex-row-wrapper {
+  margin-bottom: 4px;
+}
+
+.connex-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 1px dashed #999;
+  border-radius: 8px;
+  padding: 8px;
+  background: #fffaf2;
+}
+
+.connex-label {
+  font-size: 0.85rem;
+  margin-right: 8px;
+  align-self: center;
+  font-style: italic;
+}
+
+.small-box {
+  min-width: 90px;
+}
+
+/* Info panel */
+.side-panel {
+  flex: 0 0 430px; /* slightly narrower to give racks room */
+}
+
+.panel {
+  margin-top: 4px;
+  padding: 16px;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background: #ffffff;
+  max-width: 430px;
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+.panel-small {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+/* Layout edit section */
+.layout-edit h3 {
+  margin-top: 14px;
+  margin-bottom: 4px;
+}
+
+.assign-section h3 {
+  margin-top: 16px;
+  margin-bottom: 6px;
+}
+
+.assign-row {
+  margin-top: 6px;
+  display: flex;
+  gap: 6px;
+}
+
+.assign-row label {
+  font-size: 0.8rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.assign-input {
+  padding: 6px;
+  flex: 1;
+  font-size: 0.85rem;
+}
+
+.assign-input.small {
+  max-width: 80px;
+}
+
+.assign-btn {
+  margin-top: 8px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.current-details {
+  margin-top: 10px;
+}
+
+.current-details h4 {
+  margin: 0 0 4px;
+}
+
+.current-details ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+/* Sub-stack (upper / lower) toggle */
+.substack-toggle-row {
+  margin-top: 6px;
+  display: flex;
+  gap: 6px;
+}
+
+.substack-pill {
+  border-radius: 999px;
+  padding: 3px 10px;
+  border: 1px solid #777;
+  font-size: 0.8rem;
+  background: #f5f5f5;
+  cursor: pointer;
+}
+
+.substack-pill-active {
+  background: #e0f0ff;
+  border-color: #0b65c2;
+}
+
+/* Stack mode pill */
+.mode-toggle-row {
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+
+.stack-mode-pill {
+  border-radius: 999px;
+  padding: 4px 10px;
+  border: 1px solid #777;
+  font-size: 0.8rem;
+  background: #f5f5f5;
+  cursor: pointer;
+}
+
+.stack-mode-member {
+  background: #fff2f2;
+  border-color: #b71c1c;
+  color: #b71c1c;
+}
+
+.stack-mode-live {
+  background: #e0ffe5;
+  border-color: #2e7d32;
+  color: #1b5e20;
+}
+
+/* DOT last-4 inputs */
+.dot-last4-row {
+  display: flex;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.dot-input {
+  max-width: 70px;
+}
+
+/* Copy / paste + save / clear row */
+.copy-row {
+  margin-top: 8px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Small stack grid */
+.section-slot-grid {
+  margin-top: 4px;
+  display: grid;
+  gap: 3px;
+}
+/* optional: special border for mixed (member + live) 8-stacks */
+.section-slot-mixed {
+  border-style: solid;
+  border-width: 1px;
+}
+
+.section-slot {
+  border: 1px solid #555;
+  border-radius: 3px;
+  font-size: 0.6rem;
+  text-align: center;
+  background: #ffffff;
+  cursor: pointer;
+  height: 30px;
+  padding: 1px 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-slot-member {
+  background: #ffffff;
+}
+
+.section-slot-live {
+  background: #e0ffe5;
+}
+
+/* highlight when slot matches search */
+.section-slot-match {
+  border: 2px solid red !important;
+  border-radius: 6px;     /* keep rounded corners consistent */
+  padding: 0;             /* prevent resizing */
+  box-sizing: border-box; /* ensures border hugs the element */
+}
+
+
+
+/* highlight when slot selected */
+.section-slot-selected {
+  border-color: #0b65c2;
+  box-shadow: 0 0 5px rgba(11, 101, 194, 0.8);
+}
+/* Left wall stacks should size to their content, not stretch */
+.left-wall .box {
+  flex: 0 0 auto;   /* don't grow to fill the whole column */
+}
+#R4-Inner,
+#R4-Outer {
+  width: 90px;
+  max-width: 130px;
+}
+/* Floating help button (bottom-right) */
+.help-fab {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-size: 1.4rem;
+  font-weight: bold;
+  background: #0b65c2;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  z-index: 2000;
+}
+
+/* Help panel that pops up above the button */
+.help-panel {
+  position: fixed;
+  bottom: 72px; /* sits above the button */
+  right: 16px;
+  width: 320px;
+  max-height: 60vh;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #999;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  padding: 10px 12px;
+  z-index: 1999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+.help-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.help-close-btn {
+  border: none;
+  background: transparent;
+  font-size: 1.1rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.help-panel-section h4 {
+  margin: 4px 0;
+  font-size: 0.9rem;
+}
+
+.help-panel-section ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.8rem;
+}
+.backup-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+  align-items: flex-end;
+}
+:root {
+  --costco-red: #e31837;
+  --costco-blue: #0058a6;
+  --costco-blue-dark: #00408a;
+  --page-bg: #f3f3f3;
+  --card-border: #d4d4d4;
+  --text-main: #222;
+}
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  background: var(--page-bg);
+  color: var(--text-main);
+}
+
+.page {
+  padding: 12px 24px 32px;
+}
+
+/* Top header strip more like a Costco bar */
+.header-row {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #ffffff;
+  border-bottom: 1px solid #d0d0d0;
+  padding: 10px 0 8px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
+}
+
+/* subtle gray for subtitles */
+.subtitle {
+  font-size: 0.9rem;
+  color: #555;
+}
+/* Primary buttons (Search, Save, etc.) */
+.btn,
+.assign-btn {
+  background: var(--costco-blue);
+  border: 1px solid var(--costco-blue);
+  color: #ffffff;
+  border-radius: 3px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.btn:hover,
+.assign-btn:hover {
+  background: var(--costco-blue-dark);
+  border-color: var(--costco-blue-dark);
+}
+
+/* Edit layouts toggle */
+.edit-layout-toggle {
+  background: #ffffff;
+  border: 1px solid #999;
+  color: #333;
+  border-radius: 3px;
+}
+
+.edit-layout-toggle.active {
+  background: var(--costco-red);
+  border-color: var(--costco-red);
+  color: #ffffff;
+}
+
+/* Danger-ish buttons (Clear stack, Clear section) */
+.assign-btn:nth-of-type(2),
+.assign-btn:nth-of-type(4) {
+  background: #ffffff;
+  color: var(--costco-red);
+  border-color: var(--costco-red);
+}
+
+.assign-btn:nth-of-type(2):hover,
+.assign-btn:nth-of-type(4):hover {
+  background: #ffe6ea;
+}
+.search-bar,
+.assign-input {
+  border: 1px solid #c4c4c4;
+  border-radius: 3px;
+  padding: 6px 8px;
+  font-size: 0.85rem;
+}
+
+.search-bar:focus,
+.assign-input:focus {
+  outline: none;
+  border-color: var(--costco-blue);
+  box-shadow: 0 0 0 1px rgba(0, 88, 166, 0.3);
+}
+
+/* Right-hand panel */
+.panel {
+  background: #ffffff;
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+.map-wrapper {
+  border-radius: 8px;
+  border: 1px solid #bfbfbf;
+  background: #1f1f1f;
+}
+.danger-btn {
+  background: #ffffff;
+  color: #b71c1c;
+  border-color: #b71c1c;
+}
+
+.danger-btn:hover {
+  background: #ffe6ea;
+  border-color: #b71c1c;
+}
+.notes-input {
+  min-height: 60px;
+  resize: vertical;
+}
+.connex-extra-label {
+  font-weight: normal;
+  font-size: 0.7rem;
+}
+.clear-btn {
+  background: #ffffff;
+  color: #444;
+  border: 1px solid #888;
+  margin-left: 4px;
+}
+
+.clear-btn:hover {
+  background: #f2f2f2;
+}
+/* -------- Mobile / tablet layout tweaks -------- */
+@media (max-width: 900px) {
+  .page {
+    padding: 8px;
+  }
+
+  .header-row {
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+  }
+.edit-layout-toggle,
+.backup-controls {
+  display: none;
+}
+
+  .header-controls {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .top-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .search-mode-wrapper {
+    width: 100%;
+  }
+
+  .search-bar,
+  .live-search-input {
+    width: 100%;
+  }
+
+  .top-bar .btn,
+  .clear-btn {
+    width: 100%;
+  }
+
+  /* Main layout: stack map on top, details below */
+  .map-and-panel {
+    flex-direction: column;
+  }
+
+  .map-with-connex,
+  .side-panel {
+    width: 100%;
+  }
+
+  .map-wrapper {
+    overflow-x: auto;
+  }
+
+  /* Make tap targets a bit larger */
+  .section-slot {
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  .box {
+    padding: 6px;
+  }
+
+  .help-panel {
+    width: 90vw;
+    max-height: 70vh;
+    right: 5vw;
+    bottom: 80px;
+  }
+
+  .backup-controls {
+    flex-wrap: wrap;
+  }
+
+  .assign-input,
+  .notes-input {
+    width: 100%;
+  }
+
+  .assign-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+.scanner-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scanner-box {
+  background: #111;
+  padding: 12px;
+  border-radius: 8px;
+  max-width: 95vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scanner-video {
+  width: 80vw;
+  max-width: 420px;
+  max-height: 70vh;
+  border-radius: 8px;
+  object-fit: cover;
+}

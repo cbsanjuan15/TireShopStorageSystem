@@ -1,0 +1,437 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f1f1;
+}
+
+.page {
+  padding: 16px 20px 32px;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+h1 {
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 16px;
+}
+
+.edit-layout-toggle {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #999;
+  cursor: pointer;
+  background: #ffffff;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+/* Wrap map + connexes in a vertical column on the left */
+.map-with-connex {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* Make connex row match the map width nicely */
+.map-with-connex .connex-row-wrapper {
+  max-width: 100%;
+}
+
+.edit-layout-toggle.active {
+  background: #ffe9b8;
+  border-color: #e0a800;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.top-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap; /* lets it wrap nicely on smaller screens */
+}
+
+.search-mode-wrapper {
+  position: relative;
+}
+
+.search-mode-button {
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  border-radius: 3px;
+  border: 1px solid #999;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.search-mode-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 2px;
+  background: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  min-width: 140px;
+}
+
+.search-mode-option {
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.search-mode-option:hover {
+  background: #f3f3f3;
+}
+
+.search-mode-option.active {
+  background: #e3f2fd;
+  font-weight: 600;
+}
+
+.live-search-fields {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.live-search-input {
+  width: 200px;
+}
+
+.search-bar {
+  padding: 8px;
+  width: 320px;
+}
+
+.btn {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+/* Layout of map vs panel */
+.map-and-panel {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+/* Overall map area */
+.map-wrapper {
+  border: 1px solid #999;
+  border-radius: 10px;
+  padding: 12px;
+  background: #2c2c2c;
+  display: inline-block;
+}
+
+.map {
+  display: grid;
+  grid-template-columns: 1.1fr 2fr 1.3fr;
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    "left-wall back-rack right-upper"
+    "left-wall islands-back right-upper"
+    "left-wall islands-front right-lower";
+  gap: 8px;
+  min-width: 680px;
+}
+
+.left-wall {
+  grid-area: left-wall;
+}
+.back-rack {
+  grid-area: back-rack;
+}
+.right-upper {
+  grid-area: right-upper;
+}
+.right-lower {
+  grid-area: right-lower;
+}
+.islands-back {
+  grid-area: islands-back;
+}
+.islands-front {
+  grid-area: islands-front;
+}
+
+/* Group containers (walls/racks/islands) */
+.group {
+  border-radius: 4px;
+  padding: 14px 4px 4px;
+  background: #1c1c1c;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 4px;
+  position: relative;
+  overflow-x: auto;
+}
+
+.group-label {
+  position: absolute;
+  top: 2px;
+  left: 8px;
+  font-size: 0.75rem;
+  background: #000000;
+  color: #ffffff;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid #555;
+  z-index: 2;
+}
+
+/* Section boxes (R1, S1L, C1, etc.) */
+.box {
+  padding: 6px 8px 8px;
+  border: 2px solid #222;
+  border-radius: 4px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.85rem;
+  min-width: 160px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-sizing: border-box;
+}
+
+/* Racks and islands more vertical visually */
+.left-wall .box,
+.islands-back .box,
+.islands-front .box,
+.right-upper .box,
+.right-lower .box {
+  min-width: 200px;
+  min-height: 140px;
+}
+
+.box-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Section ID clearly visible */
+.box-id {
+  font-weight: bold;
+  display: inline-block;
+  font-size: 0.82rem;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.box-cap {
+  font-size: 0.75rem;
+}
+
+.box-hint {
+  font-size: 0.7rem;
+  color: #222;
+  margin: 0;
+}
+
+/* Stronger highlight when selected */
+.highlight {
+  border-color: #e0a800;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.9);
+  background-color: #fff8c6 !important;
+  transform: scale(1.02);
+}
+
+/* Mini seat-map inside each selected section */
+.section-slot-grid {
+  margin-top: 4px;
+  display: grid;
+  gap: 2px;
+  max-width: 100%;
+}
+
+/* Each small stack box (vertical, like a stack of tires) */
+.section-slot {
+  
+  border: 1px solid #555;
+  border-radius: 3px;
+  font-size: 0.6rem;
+  text-align: center;
+  background: #ffffff;
+  cursor: pointer;
+  height: 36px;       /* taller than wide -> vertical feel */
+  padding: 1px 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Member vs Live coloring for slots */
+.section-slot-member {
+  background: #ffffff;
+}
+
+.section-slot-live {
+  background: #e0ffe5;
+  border-color: #2e7d32;
+}
+
+.section-slot-selected {
+  border-color: #0b65c2;
+  box-shadow: 0 0 3px rgba(11, 101, 194, 0.7);
+}
+
+/* Connex row (outside) */
+.connex-row-wrapper {
+  margin-bottom: 12px;
+}
+
+.connex-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 1px dashed #999;
+  border-radius: 8px;
+  padding: 8px;
+  background: #fffaf2;
+}
+
+.connex-label {
+  font-size: 0.85rem;
+  margin-right: 8px;
+  align-self: center;
+  font-style: italic;
+}
+
+.small-box {
+  min-width: 180px;
+}
+
+/* Info panel */
+.side-panel {
+  flex: 0 0 480px;
+}
+
+.panel {
+  margin-top: 4px;
+  padding: 16px;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background: #ffffff;
+  max-width: 480px;
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+.panel-small {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+/* Layout edit section */
+.layout-edit h3 {
+  margin-top: 14px;
+  margin-bottom: 4px;
+}
+
+.assign-section h3 {
+  margin-top: 16px;
+  margin-bottom: 6px;
+}
+
+.assign-row {
+  margin-top: 6px;
+  display: flex;
+  gap: 6px;
+}
+
+.assign-row label {
+  font-size: 0.8rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.assign-input {
+  padding: 6px;
+  flex: 1;
+  font-size: 0.85rem;
+}
+
+.assign-input.small {
+  max-width: 80px;
+}
+
+.assign-btn {
+  margin-top: 8px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.current-details {
+  margin-top: 10px;
+}
+
+.current-details h4 {
+  margin: 0 0 4px;
+}
+
+.current-details ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+/* Stack mode toggle in details panel */
+.mode-toggle-row {
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+
+.stack-mode-pill {
+  border-radius: 999px;
+  padding: 4px 10px;
+  border: 1px solid #777;
+  font-size: 0.8rem;
+  background: #f5f5f5;
+  cursor: pointer;
+}
+
+.stack-mode-member {
+  background: #fff2f2;
+  border-color: #b71c1c;
+  color: #b71c1c;
+}
+
+.stack-mode-live {
+  background: #e0ffe5;
+  border-color: #2e7d32;
+  color: #1b5e20;
+}
